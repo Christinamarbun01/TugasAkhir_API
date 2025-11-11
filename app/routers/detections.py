@@ -4,12 +4,10 @@ from app.database import SessionLocal, engine, Base
 from app.models.detection_model import Detection
 from app.schemas import detection_schema as schemas
 
-# Buat tabel otomatis
 Base.metadata.create_all(bind=engine)
 
 router = APIRouter(prefix="/detections", tags=["Detections"])
 
-# Dependency
 def get_db():
     db = SessionLocal()
     try:
